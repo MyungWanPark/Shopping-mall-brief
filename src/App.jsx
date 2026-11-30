@@ -8,41 +8,46 @@ import look5 from './assets/images/look5.png'
 const products = [
   {
     name: 'LOOK 1',
+    eventName: 'select_look_1',
     detail: '무드 있는 가을 톤온톤 룩',
     category: '아우터',
-    link: 'https://dub.sh/musinsa-look1',
+    link: 'https://www.29cm.co.kr/',
     image: look1,
     alt: '브라운 가죽 재킷과 니트, 팬츠를 매치한 남성 코디',
   },
   {
     name: 'LOOK 2',
+    eventName: 'select_look_2',
     detail: '차분한 핏의 가을 데일리 룩',
     category: '상의',
-    link: 'https://dub.sh/musinsa-look2',
+    link: 'https://www.29cm.co.kr/',
     image: look2,
     alt: '차콜 코트와 니트, 팬츠를 매치한 남성 코디',
   },
   {
     name: 'LOOK 3',
-    detail: '산뜻하고 내추럴한 데일리 셔츠 룩',
+    eventName: 'select_look_3',
+    detail: '산뜻한 포인트 니트 레이어드 룩',
     category: '상의',
-    link: 'https://dub.sh/musinsa-look3',
+    link: 'https://www.29cm.co.kr/',
     image: look3,
     alt: '네이비 셔츠와 데님 팬츠를 매치한 남성 코디',
   },
   {
     name: 'LOOK 4',
-    detail: '단정하고 세련된 셔츠 레이어드 룩',
+    eventName: 'select_look_4',
+    detail: '포근한 빈티지 무드의 가을 아우터 룩',
     category: '아우터',
-    link: 'https://dub.sh/musinsa-look4',
+    link: 'https://www.29cm.co.kr/',
     image: look4,
     alt: '그레이 니트와 블랙 팬츠를 매치한 남성 코디',
   },
   {
     name: 'LOOK 5',
-    detail: '편하게 걸치기 좋은 꾸안꾸 캐주얼 룩',
+    eventName: 'select_look_5',
+    detail: '편하게 걸치기 좋은 체크 셔츠 데일리 룩',
     category: '아우터',
-    link: 'https://dub.sh/musinsa-look5',
+    link: 'https://www.29cm.co.kr/',
     image: look5,
     alt: '그린 블루종과 후드, 데님을 매치한 남성 코디',
   },
@@ -177,7 +182,7 @@ function App() {
     }
     const navigationTimeout = window.setTimeout(continueNavigation, 1000)
 
-    window.gtag('event', 'select_item', {
+    window.gtag('event', product.eventName, {
       item_list_name: 'Weekend Lookbook',
       link_url: product.link,
       item_id: product.name.toLowerCase().replace(/\s+/g, '_'),
