@@ -136,8 +136,6 @@ const slides = [
   },
 ]
 
-const navigation = ['아우터', '상의', '하의', '신발/악세사리', '오늘출발', '코디 모음', '베스트셀러', '숨은 키 +5cm', '커뮤니티']
-
 function SearchIcon() {
   return (
     <svg
@@ -196,7 +194,6 @@ function App() {
   })
   const [isCartOpen, setIsCartOpen] = useState(() => window.location.hash === '#cart')
   const [activeSlide, setActiveSlide] = useState(0)
-  const [activeCategory, setActiveCategory] = useState('코디 모음')
   const [search, setSearch] = useState('')
   const [favorites, setFavorites] = useState([])
   const [cartItems, setCartItems] = useState([])
@@ -215,14 +212,8 @@ function App() {
   }, [])
 
   const visibleProducts = products.filter((product) => {
-    const matchesCategory =
-      activeCategory === '코디 모음' ||
-      activeCategory === '오늘출발' ||
-      activeCategory === '베스트셀러' ||
-      activeCategory === '커뮤니티' ||
-      product.category === activeCategory
     const matchesSearch = `${product.name} ${product.detail}`.includes(search.trim())
-    return matchesCategory && matchesSearch
+    return matchesSearch
   })
 
   const showNotice = (message) => {
@@ -323,7 +314,7 @@ function App() {
             href=""
             aria-label="홈"
           >
-            <span className="font-serif text-[23px] font-medium italic tracking-[-1px]">
+            <span className="font-serif text-[23px] italic tracking-[-1px]">
               데일리룩
             </span>
           </a>
@@ -370,34 +361,6 @@ function App() {
             </button>
           </div>
         </div>
-        <nav className="flex min-h-[42px] items-center gap-7 border-b border-[#e8e6e3] max-[760px]:min-h-10 max-[760px]:gap-4" aria-label="상품 카테고리">
-          <button
-            className="grid h-[30px] w-[22px] shrink-0 place-items-center gap-1"
-            type="button"
-            aria-label="메뉴 열기"
-            onClick={() => showNotice('카테고리를 선택해 둘러보세요.')}
-          >
-            <span className="h-px w-[15px] bg-[#302f2c]" />
-            <span className="h-px w-[15px] bg-[#302f2c]" />
-            <span className="h-px w-[15px] bg-[#302f2c]" />
-          </button>
-          <div className="flex flex-1 items-center justify-between gap-4 max-[760px]:justify-start max-[760px]:gap-[22px] max-[760px]:overflow-x-auto max-[760px]:[scrollbar-width:none] max-[760px]:[&::-webkit-scrollbar]:hidden">
-            {navigation.map((item) => (
-              <button
-                className={`relative flex items-center min-h-[42px] shrink-0 place-items-center whitespace-nowrap text-[11px] tracking-[-0.35px] text-[#44413d] max-[760px]:min-h-10 max-[760px]:text-[10px] ${activeCategory === item ? "after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-[#292724] after:content-['']" : ''}`}
-                key={item}
-                type="button"
-                onClick={() => {
-                  setActiveCategory(item)
-                  document.querySelector('#weekly-picks')?.scrollIntoView({ behavior: 'smooth' })
-                }}
-              >
-                {item === '오늘출발' && <span className="mr-1 text-xs text-[#e56435]">♨</span>}
-                {item}
-              </button>
-            ))}
-          </div>
-        </nav>
       </header>
 
       <main>
@@ -566,7 +529,7 @@ function App() {
             <p className="mb-[9px] text-[10px] font-medium tracking-[2.8px] max-[390px]:text-[8px]">
               {slide.eyebrow}
             </p>
-            <h1 className="flex flex-col font-serif text-[clamp(32px,4vw,48px)] font-medium leading-[1.3] tracking-[-1.7px] max-[760px]:text-[clamp(30px,7vw,42px)] max-[390px]:text-[28px]">
+            <h1 className="flex flex-col font-serif text-[clamp(28px,3.2vw,40px)] font-medium leading-[1.3] tracking-[-1.7px] max-[760px]:text-[clamp(26px,6vw,34px)] max-[390px]:text-[24px]">
               {slide.title.split('\n').map((line) => <span key={line}>{line}</span>)}
             </h1>
             <p className="my-[17px] mb-[23px] flex flex-col gap-[3px] font-serif text-sm leading-[1.65] text-white/90 max-[760px]:text-xs">
@@ -575,10 +538,7 @@ function App() {
             <button
               className="flex items-center gap-3 bg-transparent p-0 text-xs text-white"
               type="button"
-              onClick={() => {
-                setActiveCategory('코디 모음')
-                document.querySelector('#weekly-picks')?.scrollIntoView({ behavior: 'smooth' })
-              }}
+              onClick={() => document.querySelector('#weekly-picks')?.scrollIntoView({ behavior: 'smooth' })}
             >
               코디 모아보기
               <span className="text-[17px] transition-transform duration-[180ms] hover:translate-x-1" aria-hidden="true">→</span>
@@ -618,7 +578,7 @@ function App() {
           <div className="mb-6 text-center">
             <p className="mb-1 text-[9px] tracking-[2px] text-[#9c8c7c]">WEEKEND LOOKBOOK</p>
             <h2 className="m-0 text-[19px] font-semibold tracking-[-0.7px] text-[#292826]">
-              {activeCategory === '코디 모음' ? '이번 주말 뭐 입지?' : `${activeCategory} 추천 아이템`}
+              이번 주말 뭐 입지?
             </h2>
             <p className="my-2 mb-1 text-[11px] text-[#8d8984]">
               {search ? `'${search}' 검색 결과를 확인해보세요.` : '약속에 맞는 코디로 옷 고민 없이 준비하세요.'}
@@ -627,7 +587,6 @@ function App() {
               className="inline-flex items-center gap-[6px] border-0 border-b border-[#a7a29b] bg-transparent px-0 pb-0.5 text-[10px] text-[#716d67]"
               type="button"
               onClick={() => {
-                setActiveCategory('코디 모음')
                 setSearch('')
               }}
             >
