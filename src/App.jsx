@@ -1,55 +1,116 @@
-import { useState } from 'react'
-import look1 from './assets/images/look1.png'
-import look2 from './assets/images/look2.png'
-import look3 from './assets/images/look3.png'
-import look4 from './assets/images/look4.png'
-import look5 from './assets/images/look5.png'
+import { useEffect, useState } from 'react'
+import look1 from './assets/images/look1/look1.png'
+import look1Outer from './assets/images/look1/top outer.png'
+import look1Inner from './assets/images/look1/top inner.png'
+import look1Pants from './assets/images/look1/pants.png'
+import look1Shoes from './assets/images/look1/shoes.png'
+import look2 from './assets/images/look2/look2.png'
+import look2Outer from './assets/images/look2/top outer.png'
+import look2Inner from './assets/images/look2/top inner.png'
+import look2Pants from './assets/images/look2/pants.png'
+import look2Shoes from './assets/images/look2/shoe.png'
+import look2Bag from './assets/images/look2/bag.png'
+import look3 from './assets/images/look3/look3.png'
+import look3Outer from './assets/images/look3/top outer.png'
+import look3Inner from './assets/images/look3/top inner.png'
+import look3Pants from './assets/images/look3/pants.png'
+import look3Shoes from './assets/images/look3/shoes.png'
+import look4 from './assets/images/look4/look4.png'
+import look4Outer from './assets/images/look4/top outer.png'
+import look4Inner from './assets/images/look4/top inner.png'
+import look4Pants from './assets/images/look4/pants.png'
+import look4Shoes from './assets/images/look4/shoes.png'
+import look5 from './assets/images/look5/look5.png'
+import look5Outer from './assets/images/look5/top outer.png'
+import look5Inner from './assets/images/look5/top inner.png'
+import look5Pants from './assets/images/look5/pants.png'
+import look5Shoes from './assets/images/look5/shoes.png'
 
 const products = [
   {
     name: 'LOOK 1',
+    slug: 'look-1',
     eventName: 'select_look_1',
     detail: '무드 있는 가을 톤온톤 룩',
     category: '아우터',
     link: 'https://www.29cm.co.kr/',
     image: look1,
     alt: '브라운 가죽 재킷과 니트, 팬츠를 매치한 남성 코디',
+    pieces: [
+      { category: '아우터', name: '브라운 레더 블루종', detail: '툭 걸치기만 해도 완성되는 빈티지 무드', image: look1Outer },
+      { category: '이너 (니트)', name: '오트밀 골지 라운드넥 니트', detail: '포근한 짜임으로 살려주는 고급스러운 실루엣', image: look1Inner },
+      { category: '바지', name: '아이보리 투턱 와이드 치노 팬츠', detail: '체형 보정은 기본, 여유롭게 떨어지는 핏', image: look1Pants },
+      { category: '신발', name: '카멜 스웨이드 청키 더비슈즈', detail: '은은한 키높이와 묵직한 존재감을 동시에', image: look1Shoes },
+      { category: '액세서리', name: '다크 브라운 가죽 스트랩 손목시계', detail: '클래식한 룩에 방점을 찍는 미니멀 포인트' },
+    ],
   },
   {
     name: 'LOOK 2',
+    slug: 'look-2',
     eventName: 'select_look_2',
     detail: '차분한 핏의 가을 데일리 룩',
     category: '상의',
     link: 'https://www.29cm.co.kr/',
     image: look2,
-    alt: '차콜 코트와 니트, 팬츠를 매치한 남성 코디',
+    alt: '다크 브라운 크롭 재킷과 화이트 니트, 차콜 슬랙스를 매치한 남성 코디',
+    pieces: [
+      { category: '아우터', name: '다크 브라운 울 크롭 자켓', detail: '클래식한 카라와 깔끔한 크롭 기장의 정석', image: look2Outer },
+      { category: '이너', name: '화이트 골지 라운드넥 니트', detail: '어떤 아우터에도 찰떡인 화사한 베이직 니트', image: look2Inner },
+      { category: '바지', name: '차콜 투턱 와이드 울 슬랙스', detail: '핀턱 라인이 잡아주는 탄탄하고 세련된 핏', image: look2Pants },
+      { category: '신발', name: '올블랙 레더 독일군 스니커즈', detail: '캐주얼과 포멀을 넘나드는 만능 데일리 슈즈', image: look2Shoes },
+      { category: '가방', name: '다크 브라운 미니 레더 크로스백', detail: '룩의 완성도를 높여주는 담백한 수납 포인트', image: look2Bag },
+    ],
   },
   {
     name: 'LOOK 3',
+    slug: 'look-3',
     eventName: 'select_look_3',
     detail: '산뜻한 포인트 니트 레이어드 룩',
     category: '상의',
     link: 'https://www.29cm.co.kr/',
     image: look3,
-    alt: '네이비 셔츠와 데님 팬츠를 매치한 남성 코디',
+    alt: '틸 블루 케이블 니트와 화이트 셔츠, 베이지 치노를 매치한 남성 코디',
+    pieces: [
+      { category: '상의 (니트)', name: '틸 블루 케이블 라운드넥 니트', detail: '묵직한 꽈배기 짜임과 오묘한 컬러의 포인트', image: look3Outer },
+      { category: '이너 (셔츠)', name: '화이트 옥스포드 버튼다운 셔츠', detail: '니트 속 단정한 핏을 살려주는 레이어드 필수템', image: look3Inner },
+      { category: '바지', name: '베이지 스트레이트 치노 팬츠', detail: '군더더기 없이 깔끔하게 떨어지는 데일리 면바지', image: look3Pants },
+      { category: '신발', name: '화이트 미니멀 레더 스니커즈', detail: '어떤 코디에도 맑고 산뜻하게 어우러지는 기본템', image: look3Shoes },
+      { category: '액세서리', name: '다크 브라운 가죽 스트랩 손목시계', detail: '화이트 다이얼로 지적인 무드를 더하는 포인트' },
+    ],
   },
   {
     name: 'LOOK 4',
+    slug: 'look-4',
     eventName: 'select_look_4',
     detail: '포근한 빈티지 무드의 가을 아우터 룩',
     category: '아우터',
     link: 'https://www.29cm.co.kr/',
     image: look4,
-    alt: '그레이 니트와 블랙 팬츠를 매치한 남성 코디',
+    alt: '카키 코듀로이 재킷과 페어아일 니트, 카멜 팬츠를 매치한 남성 코디',
+    pieces: [
+      { category: '아우터', name: '다크 카키 코듀로이 카라 왁스 자켓', detail: '클래식한 무드가 물씬 풍기는 빈티지 워크웨어', image: look4Outer },
+      { category: '이너', name: '멀티 컬러 페어아일 패턴 니트', detail: '포근한 짜임으로 룩에 생기를 불어넣는 포인트', image: look4Inner },
+      { category: '바지', name: '카멜 브라운 투턱 와이드 코듀로이 팬츠', detail: '따뜻한 계절감과 여유로운 실루엣을 동시에', image: look4Pants },
+      { category: '신발', name: '올블랙 레더 독일군 스니커즈', detail: '어디든 매끄럽게 녹아드는 시크한 데일리 슈즈', image: look4Shoes },
+      { category: '액세서리', name: '블랙 가죽 스트랩 손목시계', detail: '군더더기 없는 디자인의 모던한 손목 포인트' },
+    ],
   },
   {
     name: 'LOOK 5',
+    slug: 'look-5',
     eventName: 'select_look_5',
     detail: '편하게 걸치기 좋은 체크 셔츠 데일리 룩',
     category: '아우터',
     link: 'https://www.29cm.co.kr/',
     image: look5,
-    alt: '그린 블루종과 후드, 데님을 매치한 남성 코디',
+    alt: '브라운 체크 셔츠와 화이트 티셔츠, 데님을 매치한 남성 코디',
+    pieces: [
+      { category: '아우터 (셔츠)', name: '브라운 체크 플란넬 셔츠', detail: '툭 걸치기만 해도 무드가 살아나는 포근한 체크', image: look5Outer },
+      { category: '이너', name: '화이트 크루넥 기본 반팔 티셔츠', detail: '깔끔한 목선으로 어떤 레이어드도 완벽 소화', image: look5Inner },
+      { category: '바지', name: '중청 와이드 스트레이트 데님 팬츠', detail: '자연스러운 워싱과 여유로운 핏의 데일리 진', image: look5Pants },
+      { category: '신발', name: '화이트 그레이 스웨이드 독일군 스니커즈', detail: '배색 디테일로 산뜻함을 더하는 클래식 슈즈', image: look5Shoes },
+      { category: '액세서리', name: '브라운 가죽 스트랩 손목시계', detail: '아이보리 다이얼로 부드러운 감성을 더한 포인트' },
+    ],
   },
 ]
 
@@ -129,6 +190,10 @@ function HeartIcon({ filled = false }) {
 }
 
 function App() {
+  const [selectedProduct, setSelectedProduct] = useState(() => {
+    const slug = window.location.hash.match(/^#product\/(.+)$/)?.[1]
+    return products.find((product) => product.slug === slug) ?? null
+  })
   const [activeSlide, setActiveSlide] = useState(0)
   const [activeCategory, setActiveCategory] = useState('코디 모음')
   const [search, setSearch] = useState('')
@@ -136,6 +201,16 @@ function App() {
   const [cartCount, setCartCount] = useState(0)
   const [notice, setNotice] = useState('')
   const slide = slides[activeSlide]
+
+  useEffect(() => {
+    const syncProductFromLocation = () => {
+      const slug = window.location.hash.match(/^#product\/(.+)$/)?.[1]
+      setSelectedProduct(products.find((product) => product.slug === slug) ?? null)
+    }
+    window.addEventListener('popstate', syncProductFromLocation)
+    return () => window.removeEventListener('popstate', syncProductFromLocation)
+  }, [])
+
   const visibleProducts = products.filter((product) => {
     const matchesCategory =
       activeCategory === '코디 모음' ||
@@ -166,31 +241,26 @@ function App() {
 
   const handleProductClick = (event, product) => {
     event.preventDefault()
+    window.history.pushState({ productDetail: true }, '', `#product/${product.slug}`)
+    setSelectedProduct(product)
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', product.eventName, {
+        item_list_name: 'Weekend Lookbook',
+        link_url: product.link,
+        item_id: product.name.toLowerCase().replace(/\s+/g, '_'),
+        item_name: product.name,
+        item_category: product.category,
+      })
+    }
+  }
 
-    const navigateToProduct = () => window.location.assign(product.link)
-    if (typeof window.gtag !== 'function') {
-      navigateToProduct()
+  const returnToProducts = () => {
+    if (window.history.state?.productDetail) {
+      window.history.back()
       return
     }
-
-    let hasNavigated = false
-    const continueNavigation = () => {
-      if (hasNavigated) return
-      hasNavigated = true
-      window.clearTimeout(navigationTimeout)
-      navigateToProduct()
-    }
-    const navigationTimeout = window.setTimeout(continueNavigation, 1000)
-
-    window.gtag('event', product.eventName, {
-      item_list_name: 'Weekend Lookbook',
-      link_url: product.link,
-      item_id: product.name.toLowerCase().replace(/\s+/g, '_'),
-      item_name: product.name,      // 이 매개변수들이 실시간 보고서에 바로 뜹니다
-      item_category: product.category,
-      event_callback: continueNavigation,
-      event_timeout: 800,
-    })
+    window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`)
+    setSelectedProduct(null)
   }
 
   return (
@@ -280,6 +350,71 @@ function App() {
       </header>
 
       <main>
+        {selectedProduct ? (
+          <section className="mx-auto max-w-[1000px] py-8 pb-16 max-[760px]:py-6" aria-label={`${selectedProduct.name} 상세 정보`}>
+            <button
+              className="mb-6 inline-flex items-center gap-2 bg-transparent p-0 text-xs text-[#716d67]"
+              type="button"
+              onClick={returnToProducts}
+            >
+              <span aria-hidden="true">←</span> 코디 목록으로
+            </button>
+            <div className="mb-9 max-[760px]:mb-6">
+              <p className="mb-2 text-[14px] tracking-[4px] text-[#9c8c7c] max-[760px]:text-[11px]">
+                WEEKEND LOOKBOOK
+              </p>
+              <h1 className="mb-1 text-[clamp(38px,5vw,56px)] font-normal leading-[1.05] tracking-[-2px]">
+                {selectedProduct.name}
+              </h1>
+              <p className="m-0 text-[19px] text-[#89847e] max-[760px]:text-base">
+                {selectedProduct.detail}
+              </p>
+            </div>
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(300px,0.8fr)] gap-10 max-[760px]:grid-cols-1 max-[760px]:gap-6">
+              <div className="overflow-hidden bg-[#eeece8]">
+                <img
+                  className="aspect-[0.8] w-full object-cover"
+                  src={selectedProduct.image}
+                  alt={selectedProduct.alt}
+                />
+              </div>
+              <div className="py-2 max-[760px]:py-0">
+                <div className="mb-7 flex flex-col gap-3">
+                  {selectedProduct.pieces.filter((piece) => piece.image).map((piece) => (
+                    <article className="flex items-center gap-4 border-b border-[#efeeec] pb-3" key={piece.category}>
+                      <img className="h-[88px] w-[72px] shrink-0 bg-[#eeece8] object-cover" src={piece.image} alt={piece.name} loading="lazy" />
+                      <div className="min-w-0 flex-1">
+                        <p className="mb-1 text-[10px] text-[#9c8c7c]">{piece.category}</p>
+                        <h2 className="m-0 text-xs font-medium">{piece.name}</h2>
+                        <p className="mb-0 mt-1 text-[10px] text-[#89847e]">{piece.detail}</p>
+                      </div>
+                      <button
+                        className="shrink-0 border border-[#d9d5cf] bg-white px-3 py-2 text-[10px] text-[#393632] transition-colors hover:bg-[#f5f3f0]"
+                        type="button"
+                        onClick={() => {
+                          setCartCount((count) => count + 1)
+                          showNotice(`${piece.name}을(를) 장바구니에 담았어요.`)
+                        }}
+                      >
+                        담기
+                      </button>
+                    </article>
+                  ))}
+                </div>
+                <a
+                  className="block w-full bg-[#292826] py-4 text-center text-xs text-white no-underline transition-colors hover:bg-[#45423e]"
+                  href={selectedProduct.link}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {selectedProduct.name} 주문하기
+                </a>
+                <p className="mt-3 text-center text-[10px] text-[#89847e]">주문하기를 누르면 29CM 홈페이지로 이동합니다.</p>
+              </div>
+            </div>
+          </section>
+        ) : (
+        <>
         <section
           className="relative h-[clamp(270px,29vw,350px)] overflow-hidden bg-[#b6b3ae] bg-cover bg-center bg-[position:center_43%] text-white max-[760px]:h-[clamp(280px,65vw,390px)] max-[760px]:bg-[position:58%_center] max-[390px]:h-[270px]"
           aria-label="이번 시즌 추천 스타일"
@@ -372,7 +507,7 @@ function App() {
                   <article className="group relative min-w-0 text-left" key={product.name}>
                     <a
                       className="absolute inset-0 z-[1] rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9a8066]"
-                      href={product.link}
+                      href={`#product/${product.slug}`}
                       aria-label={`${product.name} 상품 자세히 보기`}
                       onClick={(event) => handleProductClick(event, product)}
                     />
@@ -414,6 +549,8 @@ function App() {
             </p>
           )}
         </section>
+        </>
+        )}
       </main>
 
 
