@@ -13,7 +13,8 @@
         dataLayer.push(arguments)
       }
       gtag('js', new Date())
-      gtag('config', 'G-GZMCN6XGNH')
+      const debugMode = new URLSearchParams(window.location.search).get('debug_mode') === 'true'
+      gtag('config', 'G-GZMCN6XGNH', debugMode ? { debug_mode: true } : {})
     </script>
   </head>
   <body>
