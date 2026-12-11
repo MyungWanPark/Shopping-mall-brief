@@ -194,11 +194,13 @@ function App() {
     const slug = window.location.hash.match(/^#product\/(.+)$/)?.[1]
     return products.find((product) => product.slug === slug) ?? null
   })
+  const [isCartOpen, setIsCartOpen] = useState(() => window.location.hash === '#cart')
   const [activeSlide, setActiveSlide] = useState(0)
   const [activeCategory, setActiveCategory] = useState('코디 모음')
   const [search, setSearch] = useState('')
   const [favorites, setFavorites] = useState([])
-  const [cartCount, setCartCount] = useState(0)
+  const [cartItems, setCartItems] = useState([])
+  const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0)
   const [notice, setNotice] = useState('')
   const slide = slides[activeSlide]
 
@@ -206,6 +208,7 @@ function App() {
     const syncProductFromLocation = () => {
       const slug = window.location.hash.match(/^#product\/(.+)$/)?.[1]
       setSelectedProduct(products.find((product) => product.slug === slug) ?? null)
+      setIsCartOpen(window.location.hash === '#cart')
     }
     window.addEventListener('popstate', syncProductFromLocation)
     return () => window.removeEventListener('popstate', syncProductFromLocation)
@@ -225,6 +228,40 @@ function App() {
   const showNotice = (message) => {
     setNotice(message)
     window.setTimeout(() => setNotice(''), 2200)
+  }
+
+  const addToCart = (item) => {
+    setCartItems((current) => {
+      const existingItem = current.find((cartItem) => cartItem.id === item.id)
+      return existingItem
+        ? current.map((cartItem) =>
+            cartItem.id === item.id
+              ? { ...cartItem, quantity: cartItem.quantity + 1 }
+              : cartItem,
+          )
+        : [...current, { ...item, quantity: 1 }]
+    })
+    showNotice(`${item.name}을(를) 장바구니에 담았어요.`)
+  }
+
+  const changeCartQuantity = (id, amount) => {
+    setCartItems((current) =>
+      current.flatMap((item) => {
+        if (item.id !== id) return [item]
+        const quantity = item.quantity + amount
+        return quantity > 0 ? [{ ...item, quantity }] : []
+      }),
+    )
+  }
+
+  const openCart = () => {
+    window.history.pushState({ cart: true }, '', '#cart')
+    setSelectedProduct(null)
+    setIsCartOpen(true)
+  }
+
+  const removeFromCart = (id) => {
+    setCartItems((current) => current.filter((item) => item.id !== id))
   }
 
   const changeSlide = (direction) => {
@@ -255,12 +292,13 @@ function App() {
   }
 
   const returnToProducts = () => {
-    if (window.history.state?.productDetail) {
+    if (window.history.state?.productDetail || window.history.state?.cart) {
       window.history.back()
       return
     }
-    window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`)
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
     setSelectedProduct(null)
+    setIsCartOpen(false)
   }
 
   return (
@@ -308,7 +346,7 @@ function App() {
               className="relative grid h-[30px] w-[22px] place-items-center"
               type="button"
               aria-label={`장바구니 ${cartCount}개`}
-              onClick={() => showNotice(`장바구니에 상품 ${cartCount}개가 있어요.`)}
+              onClick={openCart}
             >
               <BagIcon />
               {cartCount > 0 && (
@@ -350,27 +388,110 @@ function App() {
       </header>
 
       <main>
-        {selectedProduct ? (
-          <section className="mx-auto max-w-[1000px] py-8 pb-16 max-[760px]:py-6" aria-label={`${selectedProduct.name} 상세 정보`}>
+        {isCartOpen ? (
+          <section className="mx-auto max-w-[1000px] py-6 pb-12 max-[760px]:py-5" aria-label="장바구니">
             <button
-              className="mb-6 inline-flex items-center gap-2 bg-transparent p-0 text-xs text-[#716d67]"
+              className="mb-4 inline-flex items-center gap-2 bg-transparent p-0 text-xs text-[#716d67]"
+              type="button"
+              onClick={returnToProducts}
+            >
+              <span aria-hidden="true">←</span> 쇼핑 계속하기
+            </button>
+            <div className="mb-7 border-b border-[#e8e6e3] pb-5">
+              <p className="mb-1 text-[11px] tracking-[3px] text-[#9c8c7c]">SHOPPING BAG</p>
+              <h1 className="mb-2 text-[32px] font-normal tracking-[-1px] max-[760px]:text-[26px]">장바구니</h1>
+              <p className="m-0 text-xs text-[#89847e]">담긴 상품 {cartCount}개</p>
+            </div>
+            {cartItems.length > 0 ? (
+              <div className="grid grid-cols-[minmax(0,1fr)_280px] gap-8 max-[760px]:grid-cols-1 max-[760px]:gap-6">
+                <div className="flex flex-col">
+                  {cartItems.map((item) => (
+                    <article className="flex items-center gap-4 border-b border-[#efeeec] py-4 first:pt-0" key={item.id}>
+                      <img className="h-[104px] w-[84px] shrink-0 bg-[#eeece8] object-cover" src={item.image} alt={item.name} />
+                      <div className="min-w-0 flex-1">
+                        <p className="mb-1 text-[10px] text-[#9c8c7c]">{item.category}</p>
+                        <h2 className="m-0 text-sm font-medium">{item.name}</h2>
+                        <div className="mt-3 inline-flex items-center border border-[#e5e2dd]">
+                          <button
+                            className="h-7 w-8 bg-white text-sm"
+                            type="button"
+                            aria-label={`${item.name} 수량 줄이기`}
+                            onClick={() => changeCartQuantity(item.id, -1)}
+                          >
+                            −
+                          </button>
+                          <span className="min-w-8 text-center text-xs" aria-label="수량">{item.quantity}</span>
+                          <button
+                            className="h-7 w-8 bg-white text-sm"
+                            type="button"
+                            aria-label={`${item.name} 수량 늘리기`}
+                            onClick={() => changeCartQuantity(item.id, 1)}
+                          >
+                            +
+                          </button>
+                        </div>
+                      </div>
+                      <button
+                        className="self-start bg-transparent px-2 py-1 text-[11px] text-[#89847e]"
+                        type="button"
+                        aria-label={`${item.name} 삭제`}
+                        onClick={() => removeFromCart(item.id)}
+                      >
+                        삭제
+                      </button>
+                    </article>
+                  ))}
+                </div>
+                <aside className="h-fit border border-[#e8e6e3] p-5">
+                  <h2 className="mb-4 text-sm font-medium">주문 요약</h2>
+                  <p className="mb-4 flex justify-between border-b border-[#efeeec] pb-4 text-xs text-[#716d67]">
+                    <span>상품 수량</span>
+                    <span>{cartCount}개</span>
+                  </p>
+                  <p className="mb-4 text-[11px] leading-relaxed text-[#89847e]">
+                    상품 준비 중입니다. 
+                  </p>
+                  <button
+                    className="w-full bg-[#292826] py-3 text-xs text-white"
+                    type="button"
+                    onClick={returnToProducts}
+                  >
+                    쇼핑 계속하기
+                  </button>
+                </aside>
+              </div>
+            ) : (
+              <div className="py-20 text-center">
+                <p className="mb-5 text-sm text-[#89847e]">장바구니가 비어 있어요.</p>
+                <button
+                  className="border border-[#d9d5cf] bg-white px-6 py-3 text-xs"
+                  type="button"
+                  onClick={returnToProducts}
+                >
+                  코디 둘러보기
+                </button>
+              </div>
+            )}
+          </section>
+        ) : selectedProduct ? (
+          <section className="mx-auto max-w-[1000px] py-6 pb-12 max-[760px]:py-5" aria-label={`${selectedProduct.name} 상세 정보`}>
+            <button
+              className="mb-4 inline-flex items-center gap-2 bg-transparent p-0 text-xs text-[#716d67]"
               type="button"
               onClick={returnToProducts}
             >
               <span aria-hidden="true">←</span> 코디 목록으로
             </button>
-            <div className="mb-9 max-[760px]:mb-6">
-              <p className="mb-2 text-[14px] tracking-[4px] text-[#9c8c7c] max-[760px]:text-[11px]">
-                WEEKEND LOOKBOOK
-              </p>
-              <h1 className="mb-1 text-[clamp(38px,5vw,56px)] font-normal leading-[1.05] tracking-[-2px]">
+            <div className="mb-4">
+
+              <h1 className="mb-1 text-[clamp(32px,3vw,48px)] font-normal leading-[1.05] tracking-[-1.5px]">
                 {selectedProduct.name}
               </h1>
-              <p className="m-0 text-[19px] text-[#89847e] max-[760px]:text-base">
+              <p className="m-0 text-[17px] text-[#89847e] max-[760px]:text-sm">
                 {selectedProduct.detail}
               </p>
             </div>
-            <div className="grid grid-cols-[minmax(0,1fr)_minmax(300px,0.8fr)] gap-10 max-[760px]:grid-cols-1 max-[760px]:gap-6">
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(300px,0.8fr)] gap-6 max-[760px]:grid-cols-1 max-[760px]:gap-4">
               <div className="overflow-hidden bg-[#eeece8]">
                 <img
                   className="aspect-[0.8] w-full object-cover"
@@ -391,10 +512,12 @@ function App() {
                       <button
                         className="shrink-0 border border-[#d9d5cf] bg-white px-3 py-2 text-[10px] text-[#393632] transition-colors hover:bg-[#f5f3f0]"
                         type="button"
-                        onClick={() => {
-                          setCartCount((count) => count + 1)
-                          showNotice(`${piece.name}을(를) 장바구니에 담았어요.`)
-                        }}
+                        onClick={() => addToCart({
+                          id: `piece:${selectedProduct.slug}:${piece.category}`,
+                          name: piece.name,
+                          category: piece.category,
+                          image: piece.image,
+                        })}
                       >
                         담기
                       </button>
@@ -530,8 +653,12 @@ function App() {
                         className="absolute bottom-2 left-2 right-2 z-10 translate-y-[5px] bg-white/90 px-[5px] py-[9px] text-[11px] text-[#292826] opacity-0 transition-[opacity,transform] duration-[180ms] group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 max-[760px]:bottom-[6px] max-[760px]:left-[6px] max-[760px]:right-[6px] max-[760px]:translate-y-0 max-[760px]:px-1 max-[760px]:py-2 max-[760px]:text-[10px] max-[760px]:opacity-100"
                         type="button"
                         onClick={() => {
-                          setCartCount((count) => count + 1)
-                          showNotice('장바구니에 담았어요.')
+                          addToCart({
+                            id: `look:${product.slug}`,
+                            name: product.name,
+                            category: '코디',
+                            image: product.image,
+                          })
                         }}
                       >
                         장바구니 담기
