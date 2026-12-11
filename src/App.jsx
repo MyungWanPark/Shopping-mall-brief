@@ -37,10 +37,10 @@ const products = [
     image: look1,
     alt: '브라운 가죽 재킷과 니트, 팬츠를 매치한 남성 코디',
     pieces: [
-      { category: '아우터', name: '브라운 레더 블루종', detail: '툭 걸치기만 해도 완성되는 빈티지 무드', image: look1Outer },
-      { category: '이너 (니트)', name: '오트밀 골지 라운드넥 니트', detail: '포근한 짜임으로 살려주는 고급스러운 실루엣', image: look1Inner },
-      { category: '바지', name: '아이보리 투턱 와이드 치노 팬츠', detail: '체형 보정은 기본, 여유롭게 떨어지는 핏', image: look1Pants },
-      { category: '신발', name: '카멜 스웨이드 청키 더비슈즈', detail: '은은한 키높이와 묵직한 존재감을 동시에', image: look1Shoes },
+      { eventName: 'look1_top_outer', category: '아우터', name: '브라운 레더 블루종', detail: '툭 걸치기만 해도 완성되는 빈티지 무드', image: look1Outer },
+      { eventName: 'look1_top_knit', category: '이너 (니트)', name: '오트밀 골지 라운드넥 니트', detail: '포근한 짜임으로 살려주는 고급스러운 실루엣', image: look1Inner },
+      { eventName: 'look1_pants', category: '바지', name: '아이보리 투턱 와이드 치노 팬츠', detail: '체형 보정은 기본, 여유롭게 떨어지는 핏', image: look1Pants },
+      { eventName: 'look1_shoes', category: '신발', name: '카멜 스웨이드 청키 더비슈즈', detail: '은은한 키높이와 묵직한 존재감을 동시에', image: look1Shoes },
       { category: '액세서리', name: '다크 브라운 가죽 스트랩 손목시계', detail: '클래식한 룩에 방점을 찍는 미니멀 포인트' },
     ],
   },
@@ -54,11 +54,11 @@ const products = [
     image: look2,
     alt: '다크 브라운 크롭 재킷과 화이트 니트, 차콜 슬랙스를 매치한 남성 코디',
     pieces: [
-      { category: '아우터', name: '다크 브라운 울 크롭 자켓', detail: '클래식한 카라와 깔끔한 크롭 기장의 정석', image: look2Outer },
-      { category: '이너', name: '화이트 골지 라운드넥 니트', detail: '어떤 아우터에도 찰떡인 화사한 베이직 니트', image: look2Inner },
-      { category: '바지', name: '차콜 투턱 와이드 울 슬랙스', detail: '핀턱 라인이 잡아주는 탄탄하고 세련된 핏', image: look2Pants },
-      { category: '신발', name: '올블랙 레더 독일군 스니커즈', detail: '캐주얼과 포멀을 넘나드는 만능 데일리 슈즈', image: look2Shoes },
-      { category: '가방', name: '다크 브라운 미니 레더 크로스백', detail: '룩의 완성도를 높여주는 담백한 수납 포인트', image: look2Bag },
+      { eventName: 'look2_top_outer', category: '아우터', name: '다크 브라운 울 크롭 자켓', detail: '클래식한 카라와 깔끔한 크롭 기장의 정석', image: look2Outer },
+      { eventName: 'look2_top_inner', category: '이너', name: '화이트 골지 라운드넥 니트', detail: '어떤 아우터에도 찰떡인 화사한 베이직 니트', image: look2Inner },
+      { eventName: 'look2_pants', category: '바지', name: '차콜 투턱 와이드 울 슬랙스', detail: '핀턱 라인이 잡아주는 탄탄하고 세련된 핏', image: look2Pants },
+      { eventName: 'look2_shoes', category: '신발', name: '올블랙 레더 독일군 스니커즈', detail: '캐주얼과 포멀을 넘나드는 만능 데일리 슈즈', image: look2Shoes },
+      { eventName: 'look2_bag', category: '가방', name: '다크 브라운 미니 레더 크로스백', detail: '룩의 완성도를 높여주는 담백한 수납 포인트', image: look2Bag },
     ],
   },
   {
@@ -71,10 +71,10 @@ const products = [
     image: look3,
     alt: '틸 블루 케이블 니트와 화이트 셔츠, 베이지 치노를 매치한 남성 코디',
     pieces: [
-      { category: '상의 (니트)', name: '틸 블루 케이블 라운드넥 니트', detail: '묵직한 꽈배기 짜임과 오묘한 컬러의 포인트', image: look3Outer },
-      { category: '이너 (셔츠)', name: '화이트 옥스포드 버튼다운 셔츠', detail: '니트 속 단정한 핏을 살려주는 레이어드 필수템', image: look3Inner },
-      { category: '바지', name: '베이지 스트레이트 치노 팬츠', detail: '군더더기 없이 깔끔하게 떨어지는 데일리 면바지', image: look3Pants },
-      { category: '신발', name: '화이트 미니멀 레더 스니커즈', detail: '어떤 코디에도 맑고 산뜻하게 어우러지는 기본템', image: look3Shoes },
+      { eventName: 'look3_top_knit', category: '상의 (니트)', name: '틸 블루 케이블 라운드넥 니트', detail: '묵직한 꽈배기 짜임과 오묘한 컬러의 포인트', image: look3Outer },
+      { eventName: 'look3_top_shirt', category: '이너 (셔츠)', name: '화이트 옥스포드 버튼다운 셔츠', detail: '니트 속 단정한 핏을 살려주는 레이어드 필수템', image: look3Inner },
+      { eventName: 'look3_pants', category: '바지', name: '베이지 스트레이트 치노 팬츠', detail: '군더더기 없이 깔끔하게 떨어지는 데일리 면바지', image: look3Pants },
+      { eventName: 'look3_shoes', category: '신발', name: '화이트 미니멀 레더 스니커즈', detail: '어떤 코디에도 맑고 산뜻하게 어우러지는 기본템', image: look3Shoes },
       { category: '액세서리', name: '다크 브라운 가죽 스트랩 손목시계', detail: '화이트 다이얼로 지적인 무드를 더하는 포인트' },
     ],
   },
@@ -88,10 +88,10 @@ const products = [
     image: look4,
     alt: '카키 코듀로이 재킷과 페어아일 니트, 카멜 팬츠를 매치한 남성 코디',
     pieces: [
-      { category: '아우터', name: '다크 카키 코듀로이 카라 왁스 자켓', detail: '클래식한 무드가 물씬 풍기는 빈티지 워크웨어', image: look4Outer },
-      { category: '이너', name: '멀티 컬러 페어아일 패턴 니트', detail: '포근한 짜임으로 룩에 생기를 불어넣는 포인트', image: look4Inner },
-      { category: '바지', name: '카멜 브라운 투턱 와이드 코듀로이 팬츠', detail: '따뜻한 계절감과 여유로운 실루엣을 동시에', image: look4Pants },
-      { category: '신발', name: '올블랙 레더 독일군 스니커즈', detail: '어디든 매끄럽게 녹아드는 시크한 데일리 슈즈', image: look4Shoes },
+      { eventName: 'look4_top_outer', category: '아우터', name: '다크 카키 코듀로이 카라 왁스 자켓', detail: '클래식한 무드가 물씬 풍기는 빈티지 워크웨어', image: look4Outer },
+      { eventName: 'look4_top_inner', category: '이너', name: '멀티 컬러 페어아일 패턴 니트', detail: '포근한 짜임으로 룩에 생기를 불어넣는 포인트', image: look4Inner },
+      { eventName: 'look4_pants', category: '바지', name: '카멜 브라운 투턱 와이드 코듀로이 팬츠', detail: '따뜻한 계절감과 여유로운 실루엣을 동시에', image: look4Pants },
+      { eventName: 'look4_shoes', category: '신발', name: '올블랙 레더 독일군 스니커즈', detail: '어디든 매끄럽게 녹아드는 시크한 데일리 슈즈', image: look4Shoes },
       { category: '액세서리', name: '블랙 가죽 스트랩 손목시계', detail: '군더더기 없는 디자인의 모던한 손목 포인트' },
     ],
   },
@@ -105,10 +105,10 @@ const products = [
     image: look5,
     alt: '브라운 체크 셔츠와 화이트 티셔츠, 데님을 매치한 남성 코디',
     pieces: [
-      { category: '아우터 (셔츠)', name: '브라운 체크 플란넬 셔츠', detail: '툭 걸치기만 해도 무드가 살아나는 포근한 체크', image: look5Outer },
-      { category: '이너', name: '화이트 크루넥 기본 반팔 티셔츠', detail: '깔끔한 목선으로 어떤 레이어드도 완벽 소화', image: look5Inner },
-      { category: '바지', name: '중청 와이드 스트레이트 데님 팬츠', detail: '자연스러운 워싱과 여유로운 핏의 데일리 진', image: look5Pants },
-      { category: '신발', name: '화이트 그레이 스웨이드 독일군 스니커즈', detail: '배색 디테일로 산뜻함을 더하는 클래식 슈즈', image: look5Shoes },
+      { eventName: 'look5_top_outer', category: '아우터 (셔츠)', name: '브라운 체크 플란넬 셔츠', detail: '툭 걸치기만 해도 무드가 살아나는 포근한 체크', image: look5Outer },
+      { eventName: 'look5_top_inner', category: '이너', name: '화이트 크루넥 기본 반팔 티셔츠', detail: '깔끔한 목선으로 어떤 레이어드도 완벽 소화', image: look5Inner },
+      { eventName: 'look5_pants', category: '바지', name: '중청 와이드 스트레이트 데님 팬츠', detail: '자연스러운 워싱과 여유로운 핏의 데일리 진', image: look5Pants },
+      { eventName: 'look5_shoes', category: '신발', name: '화이트 그레이 스웨이드 독일군 스니커즈', detail: '배색 디테일로 산뜻함을 더하는 클래식 슈즈', image: look5Shoes },
       { category: '액세서리', name: '브라운 가죽 스트랩 손목시계', detail: '아이보리 다이얼로 부드러운 감성을 더한 포인트' },
     ],
   },
@@ -241,6 +241,19 @@ function App() {
           )
         : [...current, { ...item, quantity: 1 }]
     })
+    if (item.eventName && typeof window.gtag === 'function') {
+      window.gtag('event', item.eventName, {
+        item_list_name: 'Weekend Lookbook',
+        items: [
+          {
+            item_id: item.id,
+            item_name: item.name,
+            item_category: item.category,
+            quantity: 1,
+          },
+        ],
+      })
+    }
     showNotice(`${item.name}을(를) 장바구니에 담았어요.`)
   }
 
@@ -517,6 +530,7 @@ function App() {
                           name: piece.name,
                           category: piece.category,
                           image: piece.image,
+                          eventName: piece.eventName,
                         })}
                       >
                         담기
