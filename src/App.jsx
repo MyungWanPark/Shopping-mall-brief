@@ -32,7 +32,6 @@ const products = [
     slug: 'look-1',
     detail: '무드 있는 가을 톤온톤 룩',
     category: '아우터',
-    link: 'https://www.29cm.co.kr/',
     image: look1,
     alt: '브라운 가죽 재킷과 니트, 팬츠를 매치한 남성 코디',
     pieces: [
@@ -48,7 +47,6 @@ const products = [
     slug: 'look-2',
     detail: '차분한 핏의 가을 데일리 룩',
     category: '상의',
-    link: 'https://www.29cm.co.kr/',
     image: look2,
     alt: '다크 브라운 크롭 재킷과 화이트 니트, 차콜 슬랙스를 매치한 남성 코디',
     pieces: [
@@ -64,7 +62,6 @@ const products = [
     slug: 'look-3',
     detail: '산뜻한 포인트 니트 레이어드 룩',
     category: '상의',
-    link: 'https://www.29cm.co.kr/',
     image: look3,
     alt: '틸 블루 케이블 니트와 화이트 셔츠, 베이지 치노를 매치한 남성 코디',
     pieces: [
@@ -80,7 +77,6 @@ const products = [
     slug: 'look-4',
     detail: '포근한 빈티지 무드의 가을 아우터 룩',
     category: '아우터',
-    link: 'https://www.29cm.co.kr/',
     image: look4,
     alt: '카키 코듀로이 재킷과 페어아일 니트, 카멜 팬츠를 매치한 남성 코디',
     pieces: [
@@ -96,7 +92,6 @@ const products = [
     slug: 'look-5',
     detail: '편하게 걸치기 좋은 체크 셔츠 데일리 룩',
     category: '아우터',
-    link: 'https://www.29cm.co.kr/',
     image: look5,
     alt: '브라운 체크 셔츠와 화이트 티셔츠, 데님을 매치한 남성 코디',
     pieces: [
@@ -259,19 +254,60 @@ function App() {
     window.setTimeout(() => setNotice(''), 2200)
   }
 
+  const addItemsToCart = (items, noticeMessage) => {
+    setCartItems((current) =>
+      items.reduce((updatedItems, item) => {
+        const existingItem = updatedItems.find((cartItem) => cartItem.id === item.id)
+        return existingItem
+          ? updatedItems.map((cartItem) =>
+              cartItem.id === item.id
+                ? { ...cartItem, quantity: cartItem.quantity + 1 }
+                : cartItem,
+            )
+          : [...updatedItems, { ...item, quantity: 1 }]
+      }, current),
+    )
+    trackGa4Event('add_to_cart', items.map((item) => toGa4Item({ ...item, quantity: 1 })))
+    showNotice(noticeMessage)
+  }
+
   const addToCart = (item) => {
-    setCartItems((current) => {
-      const existingItem = current.find((cartItem) => cartItem.id === item.id)
-      return existingItem
-        ? current.map((cartItem) =>
-            cartItem.id === item.id
-              ? { ...cartItem, quantity: cartItem.quantity + 1 }
-              : cartItem,
-          )
-        : [...current, { ...item, quantity: 1 }]
+    addItemsToCart([item], `${item.name}을(를) 장바구니에 담았어요.`)
+  }
+
+  const addOutfitToCart = (product) => {
+    const items = product.pieces
+      .filter((piece) => piece.image)
+      .map((piece) => ({
+        id: `piece:${product.slug}:${piece.category}`,
+        name: piece.name,
+        category: piece.category,
+        image: piece.image,
+      }))
+    addItemsToCart(items, `${product.name} 구성 상품 ${items.length}개를 장바구니에 담았어요.`)
+  }
+
+  const handlePurchase = () => {
+    const checkoutUrl = 'https://www.29cm.co.kr/'
+    let hasNavigated = false
+    const navigateToCheckout = () => {
+      if (hasNavigated) return
+      hasNavigated = true
+      window.location.assign(checkoutUrl)
+    }
+
+    if (typeof window.gtag !== 'function') {
+      navigateToCheckout()
+      return
+    }
+
+    trackGa4Event('purchase', cartItems.map(toGa4Item), {
+      transaction_id: `mock-${Date.now()}`,
+      transport_type: 'beacon',
+      event_callback: navigateToCheckout,
+      event_timeout: 1000,
     })
-    trackGa4Event('add_to_cart', [toGa4Item({ ...item, quantity: 1 })])
-    showNotice(`${item.name}을(를) 장바구니에 담았어요.`)
+    window.setTimeout(navigateToCheckout, 1200)
   }
 
   const changeCartQuantity = (id, amount) => {
@@ -288,6 +324,15 @@ function App() {
     window.history.pushState({ cart: true }, '', '#cart')
     setSelectedProduct(null)
     setIsCartOpen(true)
+  }
+
+  const goHome = (event) => {
+    event.preventDefault()
+    if (window.location.hash) {
+      window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`)
+    }
+    setSelectedProduct(null)
+    setIsCartOpen(false)
   }
 
   const removeFromCart = (id) => {
@@ -337,6 +382,7 @@ function App() {
             className="inline-flex translate-x-[58px] flex-col justify-self-center text-lg leading-[1.15] tracking-[-0.5px] text-[#242321] no-underline max-[760px]:translate-x-0 max-[760px]:justify-self-start"
             href=""
             aria-label="홈"
+            onClick={goHome}
           >
             <span className="font-serif text-[23px] italic tracking-[-1px]">
               데일리룩
@@ -454,9 +500,9 @@ function App() {
                   <button
                     className="w-full bg-[#292826] py-3 text-xs text-white"
                     type="button"
-                    onClick={returnToProducts}
+                    onClick={handlePurchase}
                   >
-                    쇼핑 계속하기
+                    구매하기
                   </button>
                 </aside>
               </div>
@@ -524,15 +570,13 @@ function App() {
                     </article>
                   ))}
                 </div>
-                <a
-                  className="block w-full bg-[#292826] py-4 text-center text-xs text-white no-underline transition-colors hover:bg-[#45423e]"
-                  href={selectedProduct.link}
-                  target="_blank"
-                  rel="noreferrer"
+                <button
+                  className="block w-full bg-[#292826] py-4 text-center text-xs text-white transition-colors hover:bg-[#45423e]"
+                  type="button"
+                  onClick={() => addOutfitToCart(selectedProduct)}
                 >
-                  {selectedProduct.name} 주문하기
-                </a>
-                <p className="mt-3 text-center text-[10px] text-[#89847e]">주문하기를 누르면 29CM 홈페이지로 이동합니다.</p>
+                  {selectedProduct.name} 전체 장바구니 담기
+                </button>
               </div>
             </div>
           </section>
@@ -648,14 +692,7 @@ function App() {
                       <button
                         className="absolute bottom-2 left-2 right-2 z-10 translate-y-[5px] bg-white/90 px-[5px] py-[9px] text-[11px] text-[#292826] opacity-0 transition-[opacity,transform] duration-[180ms] group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 max-[760px]:bottom-[6px] max-[760px]:left-[6px] max-[760px]:right-[6px] max-[760px]:translate-y-0 max-[760px]:px-1 max-[760px]:py-2 max-[760px]:text-[10px] max-[760px]:opacity-100"
                         type="button"
-                        onClick={() => {
-                          addToCart({
-                            id: `look:${product.slug}`,
-                            name: product.name,
-                            category: '코디',
-                            image: product.image,
-                          })
-                        }}
+                        onClick={() => addOutfitToCart(product)}
                       >
                         장바구니 담기
                       </button>
